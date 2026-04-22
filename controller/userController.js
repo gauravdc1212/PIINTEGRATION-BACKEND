@@ -2,9 +2,34 @@ import User from "../model/userModel.js";
 
 // CREATE USER
 
+// export const create = async (req, res) => {
+//   try {
+//     const { email } = req.body;
+
+//     const userExist = await User.findOne({ email });
+//     if (userExist) {
+//       return res.status(400).json({ message: "User already exists." });
+//     }
+
+//     const savedUser = await User.create(req.body);
+
+//     res.status(201).json({
+//       message: "User created successfully",
+//       data: savedUser,
+//     });
+//   } catch (error) {
+//     res.status(500).json({ message: error.message });
+//   }
+// };
 export const create = async (req, res) => {
   try {
-    const { email } = req.body;
+    const { name, email, address } = req.body;
+
+    if (!name || !email || !address) {
+      return res.status(400).json({
+        message: "All fields are required",
+      });
+    }
 
     const userExist = await User.findOne({ email });
     if (userExist) {
@@ -18,6 +43,7 @@ export const create = async (req, res) => {
       data: savedUser,
     });
   } catch (error) {
+    console.log("ERROR 👉", error); // 👈 ADD THIS
     res.status(500).json({ message: error.message });
   }
 };
